@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="Rahsin Rafeeque — Architectural Designer, Interior Designer and 3D Visualisation Designer.">
+    content="Rahsin Rafeeque — Interior Designer, Architectural Designer, and 3D Visualisation Designer.">
   <title>Rahsin Rafeeque | Design Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1008,6 +1008,108 @@
         transition-duration: .01ms !important
       }
     }
+  
+    /* Cross-device project gallery description and layout fix */
+    #projectLightbox.lightbox.active {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      max-width: 100vw;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    #projectLightbox,
+    #projectLightbox * {
+      box-sizing: border-box;
+    }
+
+    #projectLightbox .lb-top,
+    #projectLightbox .lb-stage,
+    #projectLightbox .lb-bottom,
+    #projectLightbox .lb-info {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    #projectLightbox .lb-bottom {
+      flex: 0 0 auto;
+      min-height: 0;
+      overflow: visible;
+    }
+
+    #projectLightbox .lb-info {
+      display: block;
+      min-width: 0;
+      overflow: visible;
+    }
+
+    #projectLightbox .lb-info h2,
+    #projectLightbox .lb-info p,
+    #projectLightbox .lb-info span {
+      max-width: 100%;
+      min-width: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      text-overflow: clip;
+    }
+
+    #projectLightbox .lb-info p {
+      display: block;
+      width: 100%;
+      line-height: 1.55;
+      margin: 5px 0 3px;
+    }
+
+    #projectLightbox .lb-info span {
+      line-height: 1.45;
+    }
+
+    #projectLightbox .lb-thumbnails {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #projectLightbox .lb-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    #projectLightbox .lb-stage img {
+      min-width: 0;
+    }
+
+    @media (max-width: 600px) {
+      #projectLightbox.lightbox.active {
+        padding: max(10px, env(safe-area-inset-top))
+                 max(10px, env(safe-area-inset-right))
+                 max(10px, env(safe-area-inset-bottom))
+                 max(10px, env(safe-area-inset-left));
+        gap: 8px;
+      }
+
+      #projectLightbox .lb-info h2 {
+        font-size: clamp(16px, 4.5vw, 19px);
+        line-height: 1.3;
+      }
+
+      #projectLightbox .lb-info p,
+      #projectLightbox .lb-info span {
+        font-size: clamp(11px, 3.2vw, 13px);
+      }
+
+      #projectLightbox .lb-stage img {
+        max-width: calc(100% - 54px);
+        max-height: 100%;
+      }
+    }
+
   </style>
 </head>
 
@@ -1026,16 +1128,16 @@
   <main>
     <div class="wrap hero" id="home">
       <div>
-        <div class="eyebrow">Architectural Designer · Interior Designer · 3D Visualisation</div>
+        <div class="eyebrow">Interior Designer · Architectural Designer · 3D Visualisation</div>
         <h1>RAHSIN RAFEEQUE<br><em></em><br><br></h1>
-        <p>I’m Rahsin Rafeeque, an architectural and interior designer focused on thoughtful residential spaces, clear
+        <p>I’m Rahsin Rafeeque, an interior and architectural designer focused on thoughtful residential spaces, clear
           design development and realistic visual presentations.</p>
-        <div class="actions"><a class="btn primary" href="#portfolio">Explore Projects ↗</a><a class="btn"
+        <div class="actions"><a class="btn primary" href="#portfolio">Explore Projects</a><a class="btn"
             href="#contact">Get in touch</a></div>
       </div>
       <div class="hero-image"><img src="./static/images/profile.jpg"
           alt="Contemporary luxury interior" loading="eager" decoding="async" referrerpolicy="no-referrer">
-        <div class="image-tag">Selected design atmosphere · 01</div>
+        <div class="image-tag"></div>
       </div>
     </div>
 
@@ -1052,7 +1154,7 @@
           <div class="about-mark">RQ.</div>
           <div class="about-copy">
             <h3>Rahsin Rafeeque</h3>
-            <p>Architectural Designer, Interior Designer and 3D Visualisation Designer based in Kerala, India. I have 3
+            <p>Interior Designer, Architectural Designer and 3D Visualisation Designer based in Kerala, India. I have 3
               years of professional experience across residential design, interior planning, architectural drafting and
               3D visualisation.</p>
             <p>My experience includes working with design firms and a 3D visualisation company, where I also took on a
@@ -1098,7 +1200,7 @@
                ./static/images/4.jpg,
                ./static/images/13.jpg">
             <div class="project-image">
-              <img src="https://cdn.postimage.me/2026/12/02/13c4be3b0255f6cfe.jpg" alt="ALHAD RESIDENCE" loading="lazy"
+              <img src="./static/images/1.jpg" alt="ALHAD RESIDENCE" loading="lazy"
                 decoding="async" referrerpolicy="no-referrer">
             </div>
             <div class="project-meta">
@@ -1112,18 +1214,18 @@
           <!-- SET 4 -->
           <article class="project" data-category="residential" data-title="ZAFI RESIDENCE"
             data-subtitle="Double-height volumes, sculptural wood joinery, and graphic stone-and-terrazzo flooring pair tropical airflow with quiet contemporary restraint."
-            data-location="KASARAGOD" data-images="https://cdn.postimage.me/2026/12/02/6.jpg,
-               https://cdn.postimage.me/2026/12/02/5.jpg,
-               https://cdn.postimage.me/2026/12/02/7.jpg,
-               https://cdn.postimage.me/2026/12/16/14.jpg,
-               https://cdn.postimage.me/2026/12/02/8.jpg,
-               https://cdn.postimage.me/2026/12/16/15.jpg,
-               https://cdn.postimage.me/2026/12/16/19.jpg,
-               https://cdn.postimage.me/2026/12/16/20.jpg,
-               https://cdn.postimage.me/2026/12/02/10.jpg,
-               https://cdn.postimage.me/2026/12/02/9.jpg">
+            data-location="KASARAGOD" data-images="./static/images/40.jpg,
+               ./static/images/41.jpg,
+               ./static/images/42.jpg,
+               ./static/images/43.jpg,
+               ./static/images/44.jpg,
+               ./static/images/45.jpg,
+               ./static/images/46.jpg,
+               ./static/images/47.jpg,
+               ./static/images/48.jpg,
+               ./static/images/49.jpg">
             <div class="project-image">
-              <img src="https://cdn.postimage.me/2026/12/02/7.jpg" alt="ZAFI RESIDENCE" loading="lazy" decoding="async"
+              <img src="./static/images/42.jpg" alt="ZAFI RESIDENCE" loading="lazy" decoding="async"
                 referrerpolicy="no-referrer">
             </div>
             <div class="project-meta">
@@ -1136,11 +1238,19 @@
           </article>
           <!-- SET 4 -->
           <article class="project" data-category="residential" data-title="DIGNITY"
-            data-subtitle="Interior Design · Residential" data-location="Kozhikode" data-images="https://cdn.postimage.me/2026/12/19/25f62823e8e5fd5c18.jpg,
-               https://cdn.postimage.me/2026/12/19/26.jpg,
-               https://cdn.postimage.me/2026/12/19/27.jpg">
+            data-subtitle="Interior Design · Residential" data-location="Kozhikode" data-images="./static/images/50.jpg,
+               ./static/images/51.jpg,
+               ./static/images/52.jpg,
+               ./static/images/53.jpg,
+               ./static/images/54.jpg,
+               ./static/images/55.jpg,
+               ./static/images/56.jpg,
+               ./static/images/57.jpg,
+               ./static/images/58.jpg,
+               ./static/images/59.jpg,
+               ./static/images/60.jpg">
             <div class="project-image">
-              <img src="https://cdn.postimage.me/2026/12/19/28.jpg" alt="Urban Loft" loading="lazy" decoding="async"
+              <img src="./static/images/52.jpg" alt="Urban Loft" loading="lazy" decoding="async"
                 referrerpolicy="no-referrer">
               <span class="photo-count">3 Photos</span>
             </div>
